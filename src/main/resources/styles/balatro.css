@@ -1,0 +1,321 @@
+/*
+ * Balatro — Java POO Edition
+ * Hoja de estilos principal de la interfaz.
+ *
+ * Paleta inspirada en Balatro:
+ *   azul     #009dff
+ *   rojo     #fe5f55
+ *   naranja  #ff9800
+ *   panel    #1a1d24
+ *   fondo    #07090d
+ */
+
+.root {
+    -fx-font-family: "Segoe UI";
+    -fx-font-size: 15px;
+
+    /* Tapete/CRT oscuro con un leve viñeteado. Se usa gradiente para evitar
+       que la imagen de fondo se repita en mosaico. */
+    -fx-background-color:
+        linear-gradient(to bottom, rgba(0, 0, 0, 0.10), rgba(0, 0, 0, 0.55)),
+        radial-gradient(center 50% 35%, radius 85%, #253044 0%, #121722 55%, #06080c 100%);
+    -fx-background-insets: 0, 0;
+}
+
+.label {
+    -fx-text-fill: #e8eaf6;
+}
+
+/* ------------------------------------------------------------------ */
+/* Títulos y textos auxiliares                                        */
+/* ------------------------------------------------------------------ */
+
+.title {
+    -fx-font-size: 42px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f4f7ff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 157, 255, 0.45), 22, 0.25, 0, 0);
+}
+
+.subtitle {
+    -fx-font-size: 16px;
+    -fx-text-fill: #9aa7bd;
+}
+
+.section-title {
+    -fx-font-size: 13px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8fd3ff;
+}
+
+.hint {
+    -fx-font-size: 13px;
+    -fx-text-fill: #8a94a6;
+}
+
+.menu-title {
+    -fx-font-size: 78px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f7f9ff;
+    -fx-effect: dropshadow(gaussian, rgba(0, 157, 255, 0.65), 34, 0.35, 0, 0);
+}
+
+.menu-subtitle {
+    -fx-font-size: 20px;
+    -fx-text-fill: #8fd3ff;
+}
+
+/* ------------------------------------------------------------------ */
+/* Paneles y contenedores                                             */
+/* ------------------------------------------------------------------ */
+
+.panel {
+    -fx-background-color: rgba(26, 29, 36, 0.90);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(255, 255, 255, 0.09);
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 18, 0.25, 0, 6);
+}
+
+.shop-panel {
+    -fx-background-color: rgba(20, 24, 32, 0.94);
+    -fx-background-radius: 16;
+    -fx-border-color: rgba(0, 157, 255, 0.20);
+    -fx-border-radius: 16;
+    -fx-border-width: 1;
+    -fx-padding: 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.60), 20, 0.25, 0, 7);
+}
+
+.card-slot {
+    -fx-background-color: rgba(6, 8, 12, 0.55);
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(255, 255, 255, 0.07);
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 2;
+}
+
+.score-panel {
+    -fx-background-color: rgba(6, 8, 12, 0.45);
+    -fx-background-radius: 12;
+    -fx-padding: 6 12;
+}
+
+/* Tarjetas de información de la partida */
+.panel-card {
+    -fx-background-color: rgba(20, 24, 32, 0.94);
+    -fx-background-radius: 12;
+    -fx-border-color: rgba(255, 255, 255, 0.08);
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 10 14;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 12, 0.20, 0, 4);
+}
+
+.stat-label {
+    -fx-font-size: 11px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #8fd3ff;
+}
+
+.stat-value {
+    -fx-font-size: 24px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #f4f7ff;
+}
+
+.stat-gold {
+    -fx-text-fill: #ffcf4d;
+    -fx-effect: dropshadow(gaussian, rgba(255, 152, 0, 0.40), 10, 0.20, 0, 0);
+}
+
+.stat-value-small {
+    -fx-font-size: 17px;
+    -fx-text-fill: #ffd166;
+}
+
+.detail-card {
+    -fx-border-color: rgba(255, 152, 0, 0.30);
+}
+
+.detail-title {
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffcf4d;
+}
+
+.detail-text {
+    -fx-font-size: 12px;
+    -fx-text-fill: #aeb8c9;
+}
+
+/* ------------------------------------------------------------------ */
+/* Botones estilo casino                                              */
+/* ------------------------------------------------------------------ */
+
+.button {
+    -fx-cursor: hand;
+    -fx-font-size: 15px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffffff;
+    -fx-background-radius: 12;
+    -fx-border-radius: 12;
+    -fx-border-width: 1;
+    -fx-padding: 12 22;
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.45), 10, 0.20, 0, 4);
+}
+
+.button:hover {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.55), 16, 0.25, 0, 6);
+}
+
+.button:pressed {
+    -fx-effect: dropshadow(gaussian, rgba(0, 0, 0, 0.35), 4, 0.10, 0, 1);
+    -fx-translate-y: 1;
+}
+
+.button:disabled {
+    -fx-opacity: 0.45;
+}
+
+/* Jugar / Comprar */
+.btn-azul {
+    -fx-background-color: #009dff;
+    -fx-border-color: #4fc3ff;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-azul:hover {
+    -fx-background-color: #33b1ff;
+    -fx-border-color: #8fdcff;
+}
+
+/* Descartar / Salir */
+.btn-rojo {
+    -fx-background-color: #fe5f55;
+    -fx-border-color: #ff8f88;
+    -fx-text-fill: #ffffff;
+}
+
+.btn-rojo:hover {
+    -fx-background-color: #ff7b73;
+    -fx-border-color: #ffb3ae;
+}
+
+/* Activar / Siguiente ronda */
+.btn-naranja {
+    -fx-background-color: #ff9800;
+    -fx-border-color: #ffc166;
+    -fx-text-fill: #1b1204;
+}
+
+.btn-naranja:hover {
+    -fx-background-color: #ffb033;
+    -fx-border-color: #ffd699;
+}
+
+/* Cancelar / Vender */
+.btn-gris {
+    -fx-background-color: #2b303a;
+    -fx-border-color: #4a5261;
+    -fx-text-fill: #e8eaf6;
+}
+
+.btn-gris:hover {
+    -fx-background-color: #3a414e;
+    -fx-border-color: #6a7486;
+}
+
+/* Menú / Salir compacto */
+.btn-menu {
+    -fx-font-size: 12px;
+    -fx-padding: 8 14;
+    -fx-background-color: rgba(43, 48, 58, 0.92);
+    -fx-border-color: rgba(254, 95, 85, 0.55);
+    -fx-text-fill: #ffd9d6;
+}
+
+.btn-menu:hover {
+    -fx-background-color: #fe5f55;
+    -fx-text-fill: #ffffff;
+    -fx-border-color: #ffb3ae;
+}
+
+.btn-grande {
+    -fx-font-size: 18px;
+    -fx-padding: 16 30;
+}
+
+/* ------------------------------------------------------------------ */
+/* Puntaje: ficha azul y multiplicador rojo                           */
+/* ------------------------------------------------------------------ */
+
+.score-chip {
+    -fx-background-color: #0b5ea8;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-padding: 4 18;
+    -fx-background-radius: 10;
+    -fx-border-color: #4fc3ff;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(0, 157, 255, 0.55), 16, 0.20, 0, 0);
+}
+
+.score-mult {
+    -fx-background-color: #9e2b28;
+    -fx-text-fill: #ffffff;
+    -fx-font-size: 30px;
+    -fx-font-weight: bold;
+    -fx-alignment: center;
+    -fx-padding: 4 18;
+    -fx-background-radius: 10;
+    -fx-border-color: #fe5f55;
+    -fx-border-radius: 10;
+    -fx-border-width: 2;
+    -fx-effect: dropshadow(gaussian, rgba(254, 95, 85, 0.55), 16, 0.20, 0, 0);
+}
+
+.score-x {
+    -fx-font-size: 26px;
+    -fx-font-weight: bold;
+    -fx-text-fill: #ffccbc;
+    -fx-alignment: center;
+}
+
+/* ------------------------------------------------------------------ */
+/* Tooltips y diálogos                                                */
+/* ------------------------------------------------------------------ */
+
+.tooltip {
+    -fx-background-color: #10141c;
+    -fx-text-fill: #e8eaf6;
+    -fx-font-size: 13px;
+    -fx-background-radius: 8;
+    -fx-border-color: rgba(0, 157, 255, 0.45);
+    -fx-border-radius: 8;
+    -fx-border-width: 1;
+    -fx-padding: 8 10;
+}
+
+.dialog-pane {
+    -fx-background-color: #141820;
+}
+
+.dialog-pane .header-panel {
+    -fx-background-color: #1a1d24;
+}
+
+.dialog-pane .label {
+    -fx-text-fill: #e8eaf6;
+}
+
+.dialog-pane .button {
+    -fx-font-size: 13px;
+    -fx-padding: 9 16;
+}

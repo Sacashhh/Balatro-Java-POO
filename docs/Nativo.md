@@ -4,8 +4,8 @@ Esta guia presenta los pasos necesarios para configurar el ambiente de desarroll
 
 ## Pre-requisitos
 
-- Java 11 ([Oracle](https://www.oracle.com/java/technologies/javase-jdk11-downloads.html) u [OpenJDK](https://openjdk.java.net/install/))
-- [Maven](https://maven.apache.org/)
+- Java 17 o superior, probado con JDK 23 ([Oracle](https://www.oracle.com/java/technologies/downloads/) u [OpenJDK](https://openjdk.java.net/install/))
+- [Maven](https://maven.apache.org/) 3.9 o superior
 
 ### 1. Pruebas
 

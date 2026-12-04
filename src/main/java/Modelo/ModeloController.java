@@ -4,15 +4,23 @@ import Modelo.Juego.Juego;
 import Modelo.Juego.Ronda;
 import Modelo.SistemaCartas.Activables.Activable;
 import Modelo.SistemaCartas.Activables.ActivableEnCarta;
+import Modelo.SistemaCartas.Activables.Joker.Combinacion;
+import Modelo.SistemaCartas.Activables.Joker.Joker;
+import Modelo.SistemaCartas.Activables.Tarot.Tarot;
+import Modelo.SistemaCartas.Activables.Tarot.TarotEnCarta;
 import Modelo.SistemaCartas.Cartas.Carta;
 import javafx.animation.ScaleTransition;
+import javafx.application.Platform;
 import javafx.fxml.FXMLLoader;
 import javafx.fxml.Initializable;
 import javafx.geometry.Pos;
 import javafx.scene.Node;
 import javafx.scene.Parent;
 import javafx.scene.Scene;
+import javafx.scene.control.Alert;
 import javafx.scene.control.Button;
+import javafx.scene.control.ButtonBar;
+import javafx.scene.control.ButtonType;
 import javafx.scene.control.Label;
 import javafx.fxml.FXML;
 import javafx.scene.control.Tooltip;
@@ -82,6 +90,12 @@ public class ModeloController implements Initializable {
 
     @FXML
     private Label numeroJugadas;
+
+    @FXML
+    private Label detalle_activable;
+
+    @FXML
+    private Label detalle_descripcion;
     
     @FXML
     private FlowPane cartas_jugador;
@@ -282,6 +296,7 @@ public class ModeloController implements Initializable {
             mouseHoverEvents(imageView);
 
             configurarTooltipActivable(imageView, joker);
+            imageView.setOnMouseClicked(event -> mostrarDetalle(joker));
 
             cartas_joker.getChildren().add(imageView);
         }
@@ -300,6 +315,7 @@ public class ModeloController implements Initializable {
             final boolean[] seleccionada = {false};
 
             imageView.setOnMouseClicked(event -> {
+                mostrarDetalle(tarot);
                 if (!seleccionada[0]&&(activableEnCartaSeleccionada==null)) {
                     // Seleccionar: hacer la carta más grande
                     imageView.setFitWidth(125); // Nuevo ancho más grande
@@ -327,6 +343,7 @@ public class ModeloController implements Initializable {
             final boolean[] seleccionada = {false};
 
             imageView.setOnMouseClicked(event -> {
+                mostrarDetalle(tarotEnCarta);
                 if (!seleccionada[0]&&(activableSeleccionada == null)) {
                     // Seleccionar: hacer la carta más grande
                     imageView.setFitWidth(110); // Nuevo ancho más grande
@@ -481,6 +498,47 @@ public class ModeloController implements Initializable {
         stage.show();
     }
 
+    //post: abre un diálogo para volver al menú principal o cerrar la partida
+    @FXML
+    public void abrirMenuSalida() {
+        Alert alerta = new Alert(Alert.AlertType.CONFIRMATION);
+        alerta.initOwner(Scene_pane.getScene().getWindow());
+        alerta.setTitle("Menú");
+        alerta.setHeaderText("Balatro — Java POO Edition");
+        alerta.setContentText("¿Querés volver al menú principal o salir del juego?");
+
+        ButtonType opcionMenu = new ButtonType("Menú principal", ButtonBar.ButtonData.OK_DONE);
+        ButtonType opcionSalir = new ButtonType("Salir", ButtonBar.ButtonData.OTHER);
+        ButtonType opcionCancelar = new ButtonType("Cancelar", ButtonBar.ButtonData.CANCEL_CLOSE);
+        alerta.getButtonTypes().setAll(opcionMenu, opcionSalir, opcionCancelar);
+        alerta.getDialogPane().getStylesheets().add(
+                Objects.requireNonNull(getClass().getResource("/styles/balatro.css")).toExternalForm());
+        alerta.getDialogPane().getStyleClass().add("dialog-pane");
+
+        alerta.showAndWait().ifPresent(opcion -> {
+            if (opcion == opcionMenu) {
+                detenerMusica();
+                irAlMenu();
+            } else if (opcion == opcionSalir) {
+                detenerMusica();
+                Platform.exit();
+            }
+        });
+    }
+
+    //post: carga el menú principal sin tocar el estado del juego
+    private void irAlMenu() {
+        try {
+            Parent root = FXMLLoader.load(getClass().getResource("Balatro.view.menu.fxml"));
+            stage = (Stage) Scene_pane.getScene().getWindow();
+            scene = new Scene(root);
+            stage.setScene(scene);
+            stage.show();
+        } catch (IOException e) {
+            e.printStackTrace();
+        }
+    }
+
     //post: Activa los tarots
     public void ActivarTarot(){
         if(activableEnCartaSeleccionada!=null){
@@ -499,21 +557,52 @@ public class ModeloController implements Initializable {
 
     }
 
-    private void configurarTooltipActivable(ImageView imageView, Activable activable) {
-        Tooltip tooltip = new Tooltip(activable.getDescripcion());
-        tooltip.setStyle("-fx-background-color: #FFFFFF; -fx-text-fill: #000000; -fx-font-size: 14px;");
+    private String obtenerNombre(Activable activable) {
+        if (activable instanceof Joker) {
+            return ((Joker) activable).getNombre();
+        }
+        if (activable instanceof Tarot) {
+            return ((Tarot) activable).getNombre();
+        }
+        if (activable instanceof Combinacion) {
+            return ((Combinacion) activable).getNombre();
+        }
+        return "Joker";
+    }
 
-        // Asociar el Tooltip al ImageView
-        Tooltip.install(imageView, tooltip);
+    private String obtenerNombre(ActivableEnCarta activable) {
+        if (activable instanceof TarotEnCarta) {
+            return ((TarotEnCarta) activable).getNombre();
+        }
+        return "Tarot";
+    }
+
+    private void mostrarDetalle(Activable activable) {
+        mostrarDetalle(obtenerNombre(activable), activable.getDescripcion());
+    }
+
+    private void mostrarDetalle(ActivableEnCarta activable) {
+        mostrarDetalle(obtenerNombre(activable), activable.getDescripcion());
+    }
+
+    private void mostrarDetalle(String nombre, String descripcion) {
+        detalle_activable.setText(nombre);
+        detalle_descripcion.setText(descripcion);
+    }
+
+    private void configurarTooltipActivable(ImageView imageView, Activable activable) {
+        configurarTooltip(imageView, obtenerNombre(activable), activable.getDescripcion());
     }
 
     private void configurarTooltipActivableEnCarta(ImageView imageView, ActivableEnCarta activableEnCarta){
-        Tooltip tooltip = new Tooltip(activableEnCarta.getDescripcion());
-        tooltip.setStyle("-fx-background-color: #FFFFFF; -fx-text-fill: #000000; -fx-font-size: 14px;");
+        configurarTooltip(imageView, obtenerNombre(activableEnCarta), activableEnCarta.getDescripcion());
+    }
 
-        // Asociar el Tooltip al ImageView
+    private void configurarTooltip(ImageView imageView, String nombre, String descripcion) {
+        Tooltip tooltip = new Tooltip(nombre + "\n" + descripcion);
+        tooltip.setWrapText(true);
+        tooltip.setMaxWidth(340);
         Tooltip.install(imageView, tooltip);
-
     }
 
     private void cerrarVentana() {

@@ -150,7 +150,7 @@ public class TestJugador {
         jugador.agregarTarotParaCarta(tarot);
 
         // Assert
-        assertEquals(tarotsEsperados, jugador.obtenerTarots().size());
+        assertEquals(tarotsEsperados, jugador.obtenerTarotsParaCarta().size());
     }
 
     @Test
@@ -165,7 +165,7 @@ public class TestJugador {
         jugador.eliminarTarotParaCarta(tarot);
 
         // Assert
-        assertEquals(tarotsEsperados, jugador.obtenerTarots().size());
+        assertEquals(tarotsEsperados, jugador.obtenerTarotsParaCarta().size());
     }
 
     @Test

@@ -10,10 +10,10 @@ import java.io.IOException;
 public class Main extends Application {
     @Override
     public void start(Stage stage) throws IOException {
-        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("Balatro.view.tienda.fxml"));
+        FXMLLoader fxmlLoader = new FXMLLoader(Main.class.getResource("Balatro.view.menu.fxml"));
 
         Scene scene = new Scene(fxmlLoader.load());
-        stage.setTitle("BALATROGOTY2024INGODWETRUST");
+        stage.setTitle("Balatro — Java POO Edition");
 
         stage.setScene(scene);
         stage.show();

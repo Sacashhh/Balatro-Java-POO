@@ -4,58 +4,87 @@
 <?import javafx.scene.control.Label?>
 <?import javafx.scene.layout.AnchorPane?>
 <?import javafx.scene.layout.FlowPane?>
+<?import javafx.scene.layout.HBox?>
+<?import javafx.scene.layout.Region?>
 <?import javafx.scene.layout.VBox?>
-<?import javafx.scene.text.Font?>
 
-<AnchorPane prefHeight="720.0" prefWidth="1280.0" stylesheets="@styles.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Modelo.TiendaController">
+<AnchorPane fx:id="rootPane" prefHeight="720.0" prefWidth="1280.0" stylesheets="@../styles/balatro.css" xmlns="http://javafx.com/javafx/23.0.1" xmlns:fx="http://javafx.com/fxml/1" fx:controller="Modelo.TiendaController">
    <children>
-      <FlowPane fx:id="jokers_jugador" layoutX="38.0" layoutY="14.0" prefHeight="133.0" prefWidth="647.0" />
-      <FlowPane fx:id="tarots_jugador" layoutX="826.0" layoutY="14.0" prefHeight="133.0" prefWidth="310.0" />
-      <VBox layoutX="199.0" layoutY="307.0" prefHeight="398.0" prefWidth="647.0">
+      <VBox minWidth="0.0" spacing="10.0" AnchorPane.bottomAnchor="16.0" AnchorPane.leftAnchor="16.0" AnchorPane.rightAnchor="16.0" AnchorPane.topAnchor="16.0">
          <children>
-            <FlowPane fx:id="jokers_tienda" alignment="CENTER" prefHeight="200.0" prefWidth="200.0" />
-            <FlowPane alignment="CENTER" prefHeight="133.0" prefWidth="543.0">
+            <HBox alignment="CENTER_LEFT" minWidth="0.0" spacing="16.0">
                <children>
-                  <FlowPane fx:id="tarots_tienda" nodeOrientation="RIGHT_TO_LEFT" prefHeight="114.0" prefWidth="188.0" />
-                  <FlowPane fx:id="tarots_en_mano_tienda" nodeOrientation="LEFT_TO_RIGHT" prefHeight="104.0" prefWidth="174.0" />
-               </children></FlowPane>
-            <FlowPane fx:id="carta_poker_tienda" alignment="CENTER" prefHeight="200.0" prefWidth="376.0" />
+                  <Label styleClass="title" text="TIENDA" />
+                  <VBox minWidth="0.0" spacing="2.0">
+                     <children>
+                        <Label styleClass="subtitle" text="Armá tu arsenal antes de la próxima ronda" />
+                        <Label styleClass="hint" text="Seleccioná una carta de la tienda y usá los botones para comprar o vender." />
+                     </children>
+                  </VBox>
+                  <Region HBox.hgrow="ALWAYS" />
+                  <Button onAction="#abrirMenuSalida" styleClass="btn-menu" text="Menú / Salir" />
+               </children>
+            </HBox>
+            <HBox minWidth="0.0" spacing="16.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" minWidth="0.0" prefWidth="600.0" spacing="8.0" styleClass="panel">
+                     <children>
+                        <Label styleClass="section-title" text="TUS JOKERS" />
+                        <FlowPane fx:id="jokers_jugador" alignment="CENTER" hgap="8.0" maxWidth="Infinity" minWidth="0.0" styleClass="card-slot" vgap="8.0" VBox.vgrow="ALWAYS" />
+                        <Button maxWidth="Infinity" onAction="#venderJoker" styleClass="btn-gris" text="VENDER JOKER" />
+                     </children>
+                  </VBox>
+                  <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" minWidth="0.0" prefWidth="600.0" spacing="8.0" styleClass="panel">
+                     <children>
+                        <Label styleClass="section-title" text="TUS TAROTS" />
+                        <FlowPane fx:id="tarots_jugador" alignment="CENTER" hgap="8.0" maxWidth="Infinity" minWidth="0.0" styleClass="card-slot" vgap="8.0" VBox.vgrow="ALWAYS" />
+                        <Button maxWidth="Infinity" onAction="#venderTarot" styleClass="btn-gris" text="VENDER TAROT" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox minWidth="0.0" spacing="16.0" VBox.vgrow="ALWAYS">
+               <children>
+                  <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" minWidth="0.0" prefWidth="390.0" spacing="8.0" styleClass="shop-panel">
+                     <children>
+                        <Label styleClass="section-title" text="JOKERS EN VENTA" />
+                        <FlowPane fx:id="jokers_tienda" alignment="CENTER" hgap="8.0" maxWidth="Infinity" minWidth="0.0" styleClass="card-slot" vgap="8.0" VBox.vgrow="ALWAYS" />
+                        <Button maxWidth="Infinity" onAction="#comprarJoker" styleClass="btn-azul" text="COMPRAR JOKER" />
+                     </children>
+                  </VBox>
+                  <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" minWidth="0.0" prefWidth="390.0" spacing="8.0" styleClass="shop-panel">
+                     <children>
+                        <Label styleClass="section-title" text="TAROTS EN VENTA" />
+                        <HBox minWidth="0.0" spacing="8.0" VBox.vgrow="ALWAYS">
+                           <children>
+                              <FlowPane fx:id="tarots_tienda" alignment="CENTER" hgap="8.0" HBox.hgrow="ALWAYS" maxWidth="Infinity" minWidth="0.0" styleClass="card-slot" vgap="8.0" />
+                              <FlowPane fx:id="tarots_en_mano_tienda" alignment="CENTER" hgap="8.0" HBox.hgrow="ALWAYS" maxWidth="Infinity" minWidth="0.0" styleClass="card-slot" vgap="8.0" />
+                           </children>
+                        </HBox>
+                        <Button maxWidth="Infinity" onAction="#comprarTarot" styleClass="btn-azul" text="COMPRAR TAROT" />
+                     </children>
+                  </VBox>
+                  <VBox HBox.hgrow="ALWAYS" maxWidth="Infinity" minWidth="0.0" prefWidth="390.0" spacing="8.0" styleClass="shop-panel">
+                     <children>
+                        <Label styleClass="section-title" text="CARTA A LA VENTA" />
+                        <FlowPane fx:id="carta_poker_tienda" alignment="CENTER" hgap="8.0" maxWidth="Infinity" minWidth="0.0" styleClass="card-slot" vgap="8.0" VBox.vgrow="ALWAYS" />
+                        <Button maxWidth="Infinity" onAction="#comprarCarta" styleClass="btn-azul" text="COMPRAR CARTA" />
+                     </children>
+                  </VBox>
+               </children>
+            </HBox>
+            <HBox alignment="CENTER_LEFT" minWidth="0.0" spacing="16.0">
+               <children>
+                  <VBox maxHeight="72.0" maxWidth="Infinity" minWidth="0.0" spacing="2.0" styleClass="panel-card, detail-card" HBox.hgrow="ALWAYS">
+                     <children>
+                        <Label fx:id="detalle_activable" styleClass="detail-title" text="Seleccioná un Joker o Tarot" wrapText="true" />
+                        <Label fx:id="detalle_descripcion" styleClass="detail-text" text="Pasá el mouse o hacé clic para ver su habilidad." wrapText="true" />
+                     </children>
+                  </VBox>
+                  <Button onAction="#switchToScene1" prefHeight="56.0" prefWidth="240.0" styleClass="btn-naranja" text="SIGUIENTE RONDA" />
+               </children>
+            </HBox>
          </children>
       </VBox>
-      <Button fx:id="Comprar_Joker" layoutX="890.0" layoutY="329.0" mnemonicParsing="false" onAction="#comprarJoker" prefHeight="63.0" prefWidth="134.0" text="COMPRAR JOKER">
-         <font>
-            <Font size="13.0" />
-         </font></Button>
-      <Button layoutX="1092.0" layoutY="452.0" mnemonicParsing="false" onAction="#switchToScene1" prefHeight="110.0" prefWidth="183.0" text="SIGUIENTE RONDA">
-         <font>
-            <Font size="15.0" />
-         </font></Button>
-      <Button fx:id="Comprar_tarot" layoutX="890.0" layoutY="475.0" mnemonicParsing="false" onAction="#comprarTarot" prefHeight="63.0" prefWidth="134.0" text="COMPRAR TAROT">
-         <font>
-            <Font size="13.0" />
-         </font></Button>
-      <Button fx:id="Comprar_Carta" layoutX="890.0" layoutY="614.0" mnemonicParsing="false" onAction="#comprarCarta" prefHeight="63.0" prefWidth="134.0" text="COMPRAR CARTA">
-         <font>
-            <Font size="13.0" />
-         </font></Button>
-      <Button layoutX="1154.0" layoutY="49.0" mnemonicParsing="false" onAction="#venderTarot" prefHeight="63.0" prefWidth="117.0" text="VENDER TAROT">
-         <font>
-            <Font size="13.0" />
-         </font></Button>
-      <Label layoutX="14.0" layoutY="153.0" prefHeight="133.0" prefWidth="134.0" text="TIENDA">
-         <font>
-            <Font size="26.0" />
-         </font>
-      </Label>
-      <Label layoutX="342.0" layoutY="189.0" prefHeight="47.0" prefWidth="870.0" text="Selecciona las cartas que desees agregar a tu arsenal">
-         <font>
-            <Font size="19.0" />
-         </font>
-      </Label>
-      <Button layoutX="693.0" layoutY="49.0" mnemonicParsing="false" onAction="#venderJoker" prefHeight="63.0" prefWidth="117.0" text="VENDER JOKER">
-         <font>
-            <Font size="14.0" />
-         </font>
-      </Button>
    </children>
 </AnchorPane>

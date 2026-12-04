@@ -6,15 +6,15 @@
   <version>0.0.1</version>
   <properties>
     <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
-    <junit.jupiter.version>5.4.0</junit.jupiter.version>
+    <junit.jupiter.version>5.10.2</junit.jupiter.version>
     <mockito-mockito-core-version>3.3.0</mockito-mockito-core-version>
-    <maven-surefire-version>3.0.0-M3</maven-surefire-version>
+    <maven-surefire-version>3.2.5</maven-surefire-version>
     <archunit-version>0.21.0</archunit-version>
     <maven.compiler.source>15</maven.compiler.source>
     <maven.compiler.target>15</maven.compiler.target>
     <javafx.version>19</javafx.version>
     <javafx.maven.plugin.version>0.0.8</javafx.maven.plugin.version>
-    <main-class>edu.fiuba.algo3.Main</main-class>
+    <main-class>Modelo.Launcher</main-class>
   </properties>
   <dependencies>
     <!-- JavaFX -->
@@ -56,6 +56,18 @@
       <groupId>org.junit.jupiter</groupId>
       <artifactId>junit-jupiter</artifactId>
       <version>${junit.jupiter.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>org.junit.vintage</groupId>
+      <artifactId>junit-vintage-engine</artifactId>
+      <version>${junit.jupiter.version}</version>
+      <scope>test</scope>
+    </dependency>
+    <dependency>
+      <groupId>junit</groupId>
+      <artifactId>junit</artifactId>
+      <version>4.13.2</version>
       <scope>test</scope>
     </dependency>
     <dependency>
@@ -127,7 +139,7 @@
         <artifactId>javafx-maven-plugin</artifactId>
         <version>${javafx.maven.plugin.version}</version>
         <configuration>
-          <mainClass>edu.fiuba.algo3.Main</mainClass>
+          <mainClass>${main-class}</mainClass>
         </configuration>
       </plugin>
 
@@ -170,6 +182,8 @@
         <version>${maven-surefire-version}</version>
         <configuration>
           <argLine></argLine> <!-- Removed -XX:MaxPermSize=256m -->
+          <!-- Los tests corren en el classpath para poder acceder a los recursos de src/main/resources -->
+          <useModulePath>false</useModulePath>
         </configuration>
       </plugin>
 
@@ -177,7 +191,7 @@
       <plugin>
         <groupId>org.jacoco</groupId>
         <artifactId>jacoco-maven-plugin</artifactId>
-        <version>0.8.2</version>
+        <version>0.8.12</version>
         <executions>
           <execution>
             <goals>
